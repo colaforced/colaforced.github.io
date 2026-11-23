@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>给英雄联盟大乱斗写了个 AI 教练 | 喝口可乐就来</title><meta name="author" content="colaforced"><meta name="copyright" content="colaforced"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="规则引擎算答案，大模型讲道理；只在三个能做决定的时刻开口。  背景下班打几把大乱斗（海克斯大乱斗，ARAM: Mayhem）是我的固定节目。大乱斗英雄是随机的，经常拿到不熟的英雄，每局都要做几个小决定：  选人阶段：手上这个英雄要不要换成备选席上的？要不要用骰子重随？ 阵亡的时候：手里 1700 块钱，买什么？大乱斗不能回城，只有开局和阵亡时能逛商店，复活倒计时就十几秒 升级时：强化符文三选一，">
+<meta property="og:type" content="article">
+<meta property="og:title" content="给英雄联盟大乱斗写了个 AI 教练">
+<meta property="og:url" content="http://colaforced.github.io/2026/11/23/aram-coach/index.html">
+<meta property="og:site_name" content="喝口可乐就来">
+<meta property="og:description" content="规则引擎算答案，大模型讲道理；只在三个能做决定的时刻开口。  背景下班打几把大乱斗（海克斯大乱斗，ARAM: Mayhem）是我的固定节目。大乱斗英雄是随机的，经常拿到不熟的英雄，每局都要做几个小决定：  选人阶段：手上这个英雄要不要换成备选席上的？要不要用骰子重随？ 阵亡的时候：手里 1700 块钱，买什么？大乱斗不能回城，只有开局和阵亡时能逛商店，复活倒计时就十几秒 升级时：强化符文三选一，">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp">
+<meta property="article:published_time" content="2026-11-22T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-23T09:21:23.498Z">
+<meta property="article:author" content="colaforced">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://colaforced.github.io/2026/11/23/aram-coach/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '给英雄联盟大乱斗写了个 AI 教练',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-11-23 17:21:23'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><hr class="custom-hr"/></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp')"><nav id="nav"><span id="blog-info"><a href="/" title="喝口可乐就来"><span class="site-name">喝口可乐就来</span></a></span><div id="menus"><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">给英雄联盟大乱斗写了个 AI 教练</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-11-22T16:00:00.000Z" title="Created 2026-11-23 00:00:00">2026-11-23</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-11-23T09:21:23.498Z" title="Updated 2026-11-23 17:21:23">2026-11-23</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="给英雄联盟大乱斗写了个 AI 教练"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>规则引擎算答案，大模型讲道理；只在三个能做决定的时刻开口。</p>
+</blockquote>
+<h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>下班打几把大乱斗（海克斯大乱斗，ARAM: Mayhem）是我的固定节目。大乱斗英雄是随机的，经常拿到不熟的英雄，每局都要做几个小决定：</p>
+<ul>
+<li><strong>选人阶段</strong>：手上这个英雄要不要换成备选席上的？要不要用骰子重随？</li>
+<li><strong>阵亡的时候</strong>：手里 1700 块钱，买什么？大乱斗不能回城，只有开局和阵亡时能逛商店，复活倒计时就十几秒</li>
+<li><strong>升级时</strong>：强化符文三选一，选哪个？</li>
+</ul>
+<p>OP.GG 之类的网站能查到推荐出装，但它不知道我现在有多少钱、手里有哪些零件、对面是不是有个奶妈。于是写了一个本地工具 <strong>ARAM Coach</strong>：实时读取游戏客户端的数据，在这几个时刻直接给结论。</p>
+<p>从一个晚上写到第二天下午，20 个 commit，Python 后端约 3500 行，前端一个页面。这篇记录一下设计思路和踩过的坑。</p>
+<p><img src="/img/aram-coach/02-in-game.png" alt="对局中：阵亡了买什么"></p>
+<h1 id="数据从哪来"><a href="#数据从哪来" class="headerlink" title="数据从哪来"></a>数据从哪来</h1><h2 id="两个本地接口"><a href="#两个本地接口" class="headerlink" title="两个本地接口"></a>两个本地接口</h2><p>英雄联盟在本机开了两套 HTTP 接口，不需要截图、OCR，也不碰游戏内存：</p>
+<table>
+<thead>
+<tr>
+<th>接口</th>
+<th>地址</th>
+<th>什么时候有</th>
+<th>能拿到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LCU（League Client Update）</td>
+<td><code>https://127.0.0.1:&lt;随机端口&gt;</code></td>
+<td>客户端开着就有</td>
+<td>游戏阶段、选人信息、备选席、召唤师、符文页（可写）</td>
+</tr>
+<tr>
+<td>LCD（Live Client Data）</td>
+<td><code>https://127.0.0.1:2999</code></td>
+<td>只在对局中</td>
+<td>自己的属性和金币、所有人的 KDA 和装备、事件流</td>
+</tr>
+</tbody></table>
+<p>LCD 不用鉴权，LCU 要。LCU 的端口和密码每次启动都会变，写在客户端目录的 <code>lockfile</code> 里，格式是冒号分隔的五段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">LeagueClient:&lt;pid&gt;:&lt;port&gt;:&lt;password&gt;:https</span><br></pre></td></tr></table></figure>
+
+<p>拿到之后用 <code>riot:&lt;password&gt;</code> 做 Basic Auth 就行（证书是自签名的，跳过校验）。lockfile 找不到或格式不对时，退一步去翻客户端日志，<code>*_LeagueClientUx.log</code> 里会打出完整的连接串：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">lcu_url_pattern = re.<span class="built_in">compile</span>(<span class="string">r&#x27;https://riot:([A-Za-z0-9_\-]+)@127\.0\.0\.1:(\d+)/&#x27;</span>)</span><br></pre></td></tr></table></figure>
+
+<h2 id="整体结构"><a href="#整体结构" class="headerlink" title="整体结构"></a>整体结构</h2><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">LoL 客户端</span><br><span class="line">  │  lockfile / 日志 → 端口 + 密码</span><br><span class="line">  ▼</span><br><span class="line">LCU（选人、阶段、符文页）      LCD :2999（局内实时数据）</span><br><span class="line">  └───────────────┬───────────────┘</span><br><span class="line">                  ▼   每 2 秒采集一次</span><br><span class="line">        collect_game_state()</span><br><span class="line">        ├─ 合并 LCU + LCD + 英雄数据</span><br><span class="line">        ├─ 规则引擎：选人结论 / 购物卡 / 强化符文排序</span><br><span class="line">        └─ WebSocket 推给浏览器</span><br><span class="line">                  │  玩家点&quot;问 AI&quot;时</span><br><span class="line">                  ▼</span><br><span class="line">        LLM（OpenAI 兼容接口，SSE 流式）</span><br></pre></td></tr></table></figure>
+
+<p>后端是 FastAPI，前端是一个单页仪表盘，浏览器打开 <code>127.0.0.1:8765</code> 放在副屏上。外部数据（大乱斗梯度、出装、平衡修正、装备价格）启动时从 OP.GG、Meraki、CommunityDragon 同步，24 小时过期，拉不到就用仓库里的静态快照。</p>
+<h1 id="第一个坑：我是谁？谁是队友？"><a href="#第一个坑：我是谁？谁是队友？" class="headerlink" title="第一个坑：我是谁？谁是队友？"></a>第一个坑：我是谁？谁是队友？</h1><p>教练工具最基本的事是分清敌我。结果这件事前后修了三次。</p>
+<p><strong>第一次：把蓝方当成我方。</strong> LCD 按 <code>ORDER</code>（蓝方）&#x2F; <code>CHAOS</code>（红方）分队，早期代码直接写死 <code>ORDER = 我方</code>。我在红方的那局，AI 一本正经地分析”我方的提莫和龙王”——那是对面的。改成按 <code>is_me</code> 所在的队伍判断。</p>
+<p><strong>第二次：找不到”我”。</strong> 改完发现我永远被识别在蓝方。原因是 Riot ID 改版后，LCD 里的 <code>summonerName</code> 变成了 <code>名字#TAG</code>，而 LCU 给的 <code>gameName</code> 不带 TAG，两个字符串永远对不上 → 找不到自己 → 回退到默认的 ORDER。修法是先用同一个接口里 <code>activePlayer</code> 的 <code>riotId</code> 精确匹配，匹配不上再用 gameName 去比：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> lcu_game_name:</span><br><span class="line">    <span class="comment"># 只凭名字（不带 #TAG）可能撞名：不止一个匹配时宁可认不出，也不要认错成敌人</span></span><br><span class="line">    hits = [i <span class="keyword">for</span> i, p <span class="keyword">in</span> <span class="built_in">enumerate</span>(players)</span><br><span class="line">            <span class="keyword">if</span> lcu_game_name <span class="keyword">in</span> (p.get(<span class="string">&quot;riotIdGameName&quot;</span>), p.get(<span class="string">&quot;summonerName&quot;</span>) <span class="keyword">or</span> <span class="string">&quot;&quot;</span>,</span><br><span class="line">                                 (p.get(<span class="string">&quot;summonerName&quot;</span>) <span class="keyword">or</span> <span class="string">&quot;&quot;</span>).split(<span class="string">&quot;#&quot;</span>)[<span class="number">0</span>])]</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(hits) == <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">return</span> hits[<span class="number">0</span>]</span><br><span class="line"><span class="keyword">return</span> <span class="literal">None</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>第三次：开局又反了。</strong> 进入游戏加载那段，敌我是从 LCU 的 <code>playerChampionSelections</code> 里按 <code>teamParticipantId</code> 判断的——但这个字段根本不存在。改成看自己的 <code>puuid</code> 在 <code>teamOne</code> 还是 <code>teamTwo</code>。</p>
+<p>同类问题还有一个：LCD 的 <code>allPlayers</code> 里只有 KDA、补刀、视野分和装备，<strong>没有金币和伤害</strong>。早期代码读的金币、伤害字段恒为 0，”双方经济对比”一直是 0 比 0。最后改成按装备 ID 查价格，算每个人的装备总价来比。</p>
+<p>这几个 bug 的共同点是：<strong>读一个不存在的字段不会报错，只会安静地返回空值或 0</strong>。<code>dict.get()</code> 很宽容，宽容到错误的数据能在界面上正常显示，看起来一切都对。对接没有官方文档的本地接口，字段一定要拿真实数据看一眼。</p>
+<h1 id="只在决策时刻说话"><a href="#只在决策时刻说话" class="headerlink" title="只在决策时刻说话"></a>只在决策时刻说话</h1><p>第一版的界面很热闹，实时刷着这样的提示：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">💰 金币充足！赶紧回城合大件</span><br><span class="line">💪 状态好金币多，找机会打一波然后回城</span><br><span class="line">AD多：注意走位躲关键控制技能</span><br></pre></td></tr></table></figure>
+
+<p>大多是正确的废话，还有错的——<strong>大乱斗根本不能回城</strong>。</p>
+<p>后来整个推翻，只保留三个时刻：玩家能停下来看一眼，而且确实有东西要决定。</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>要决定什么</th>
+<th>给什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选人阶段</td>
+<td>换 &#x2F; 骰 &#x2F; 留</td>
+<td>一句结论 + 一键执行</td>
+</tr>
+<tr>
+<td>开局 &#x2F; 阵亡</td>
+<td>买什么</td>
+<td>一张购物卡</td>
+</tr>
+<tr>
+<td>升到 3&#x2F;7&#x2F;11&#x2F;15 级</td>
+<td>强化符文三选一</td>
+<td>排序 + 理由</td>
+</tr>
+</tbody></table>
+<p>其余时间不主动给建议。</p>
+<h2 id="选人：换-骰-留"><a href="#选人：换-骰-留" class="headerlink" title="选人：换 &#x2F; 骰 &#x2F; 留"></a>选人：换 &#x2F; 骰 &#x2F; 留</h2><p><img src="/img/aram-coach/01-champ-select.png" alt="选人阶段"></p>
+<p>给每个候选英雄算一个综合分：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">综合分 = 乱斗强度 × 0.6 + 阵容适配 × 0.4</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>乱斗强度</strong>：OP.GG 大乱斗的 T 级换算成百分制（T0&#x3D;95、T1&#x3D;90 … T5&#x3D;58），再按胜率微调 ±5</li>
+<li><strong>阵容适配</strong>：从 50 分起算。队伍缺前排 -15、缺 AP -10、缺持续输出 -5；缺口正好是你补上的 +10；队友里同定位已经有两个 -15</li>
+</ul>
+<p>然后在三个选项里挑：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> best[<span class="string">&quot;score&quot;</span>] &gt;= cur[<span class="string">&quot;score&quot;</span>] + SWAP_MARGIN:                 <span class="comment"># 5</span></span><br><span class="line">    action = <span class="string">&quot;swap&quot;</span>      <span class="comment"># 换成备选席上最好的</span></span><br><span class="line"><span class="keyword">elif</span> dice &gt; <span class="number">0</span> <span class="keyword">and</span> cur[<span class="string">&quot;score&quot;</span>] &lt; reroll_ev - REROLL_MARGIN:     <span class="comment"># 3</span></span><br><span class="line">    action = <span class="string">&quot;reroll&quot;</span>    <span class="comment"># 用骰子重随</span></span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    action = <span class="string">&quot;keep&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>重随的期望 <code>reroll_ev</code> 按”随机一个英雄、阵容适配一般”估算：<code>全英雄平均强度 × 0.6 + 50 × 0.4</code>。两个阈值是为了防抖——分差两三分时换来换去没有意义。</p>
+<p>截图里拿到的是德玛西亚之力：强度 74，但队友里已经有两个坦克，适配只有 35，综合 58。备选席上的复仇焰魂强度 87、适配 50，综合 72，高出 14 分，结论是”换”。旁边的按钮直接调 LCU 接口换人、重随，或者把推荐符文写进客户端。</p>
+<h2 id="阵亡购物卡：一个小背包问题"><a href="#阵亡购物卡：一个小背包问题" class="headerlink" title="阵亡购物卡：一个小背包问题"></a>阵亡购物卡：一个小背包问题</h2><p>大乱斗的钱只能在开局和阵亡时花，所以对局中最有用的信息就是一张卡片：<strong>复活前买什么</strong>。</p>
+<ul>
+<li>输入：当前金币、装备栏里已有的东西（成装和零件）、目标成装列表（推荐出装里还没做的 + 针对敌方阵容要提前的）</li>
+<li>输出：这次买哪些、花多少、剩多少、下一件还差多少</li>
+</ul>
+<p>难点在合成树。一件成装 &#x3D; 合成费 + 若干子件，子件本身也可能有子件，已有的零件合成时会被吃掉抵价。所以”还要花多少钱”是一个带消耗的递归：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">remaining_cost</span>(<span class="params">self, iid: <span class="built_in">str</span>, pool: Counter</span>) -&gt; <span class="built_in">int</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;合成 iid 还要花多少钱：pool 里已有的子件（递归）会被算进去，并从 pool 里扣掉。&quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> pool[iid] &gt; <span class="number">0</span>:</span><br><span class="line">        pool[iid] -= <span class="number">1</span></span><br><span class="line">        <span class="keyword">return</span> <span class="number">0</span></span><br><span class="line">    info = <span class="variable language_">self</span>.items.get(iid) <span class="keyword">or</span> &#123;&#125;</span><br><span class="line">    parts = info.get(<span class="string">&quot;from&quot;</span>) <span class="keyword">or</span> []</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> parts:</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">int</span>(info.get(<span class="string">&quot;gold_total&quot;</span>) <span class="keyword">or</span> <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">int</span>(info.get(<span class="string">&quot;gold_base&quot;</span>) <span class="keyword">or</span> <span class="number">0</span>) + <span class="built_in">sum</span>(<span class="variable language_">self</span>.remaining_cost(<span class="built_in">str</span>(c), pool) <span class="keyword">for</span> c <span class="keyword">in</span> parts)</span><br></pre></td></tr></table></figure>
+
+<p><code>pool</code> 是一个 <code>Counter</code>，代表装备栏。每次试算先 <code>copy()</code> 一份，买得起才把试算结果提交回去，买不起就丢掉——相当于一个小事务。</p>
+<p>买得起成装就买成装；买不起时，要在缺的子件里挑一组<strong>买得起、总价最高</strong>的先买上，这其实是个背包问题。好在一件装备最多 4 个子件，组合最多 2⁴ &#x3D; 16 种，直接枚举：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">best, best_cost = (), <span class="number">0</span></span><br><span class="line"><span class="keyword">for</span> r <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, <span class="built_in">len</span>(need) + <span class="number">1</span>):</span><br><span class="line">    <span class="keyword">for</span> combo <span class="keyword">in</span> combinations(<span class="built_in">range</span>(<span class="built_in">len</span>(need)), r):</span><br><span class="line">        trial = pool.copy()</span><br><span class="line">        cost = <span class="built_in">sum</span>(<span class="variable language_">self</span>.remaining_cost(need[i], trial) <span class="keyword">for</span> i <span class="keyword">in</span> combo)</span><br><span class="line">        <span class="keyword">if</span> best_cost &lt; cost &lt;= gold <span class="keyword">or</span> (cost == best_cost <span class="keyword">and</span> <span class="number">0</span> &lt; cost &lt;= gold <span class="keyword">and</span> <span class="built_in">len</span>(combo) &lt; <span class="built_in">len</span>(best)):</span><br><span class="line">            best, best_cost = combo, cost</span><br></pre></td></tr></table></figure>
+
+<p>同价时选件数少的，因为还有一个约束：<strong>装备栏只有 6 格</strong>。算完格子超了，从后往前撤掉零散子件。</p>
+<p>针对性出装插在目标列表里：</p>
+<ul>
+<li>敌方有回复型英雄（手工维护了 19 个，奶妈、吸血鬼、剑魔……）→ 重伤装</li>
+<li>敌方坦克 ≥ 2 → 穿透装</li>
+<li>敌方 AP 占比 ≥ 60% 或 AD ≥ 70%，且我是前排 → 对应防装（脆皮出防装不划算，不给）</li>
+</ul>
+<p>具体买哪件按我的定位和出装偏 AD 还是 AP 决定：AP 打奶妈是莫雷洛秘典，射手是凡性的提醒，坦克是荆棘之甲。第一件核心装做完之前，它们排在核心装后面；做完之后插到最前面。</p>
+<p>回到开头那张截图：阵亡，1730G，对面有众星之子（奶妈）和山隐之焰、亡灵战神两个坦克。购物卡给出：买莫雷洛秘典（已有零件，补差价 1600G），剩 130G；下一件虚空之杖还差 3000G。</p>
+<p>还有个小坑：同一个名字的装备会有好几个 ID，比如斗魂竞技场模式的变体（<code>22xxxx</code>），价格还不一样。按名字查 ID 时要取 ID 最短的常规版本，否则价格全错。</p>
+<h2 id="强化符文三选一"><a href="#强化符文三选一" class="headerlink" title="强化符文三选一"></a>强化符文三选一</h2><p><img src="/img/aram-coach/03-augment.png" alt="强化符文三选一"></p>
+<p>LCD 接口拿不到当前给出的三个选项，只能手动填（输入几个字就能筛选）。排序规则：英雄专属推荐 &gt; 知识库梯度 &gt; 是否适合当前定位，偏其他定位的扣分（AP 专属的符文不会排给射手）。知识库没覆盖的选项如实写”没有数据”，不硬给结论，想听意见可以点”问 AI”。</p>
+<h1 id="AI-教练：规则算账，模型讲理"><a href="#AI-教练：规则算账，模型讲理" class="headerlink" title="AI 教练：规则算账，模型讲理"></a>AI 教练：规则算账，模型讲理</h1><p>规则引擎能给结论，但讲不清”为什么”，也回答不了”对面奶妈怎么打”这种开放问题。所以接了大模型：默认用月之暗面的 Kimi，任何 OpenAI 兼容接口都行；没配 Key 就退回本地规则引擎，功能不受影响。</p>
+<h2 id="第一版的问题"><a href="#第一版的问题" class="headerlink" title="第一版的问题"></a>第一版的问题</h2><p>第一版很直接：把整个知识库和对局状态塞进 prompt，非流式调用，所有问题共用一套提示词。用下来问题不少：</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型用记忆里的数值</td>
+<td>价格、属性张口就来，不一定是当前版本的</td>
+</tr>
+<tr>
+<td>上下文太大</td>
+<td>整份知识库约 8900 字，大部分和本局无关</td>
+</tr>
+<tr>
+<td>一套提示词用到底</td>
+<td>问一句”下一件出什么”，回一篇固定结构的长文</td>
+</tr>
+<tr>
+<td>假流式</td>
+<td>等模型全部生成完才一次性显示</td>
+</tr>
+<tr>
+<td>不能追问</td>
+<td>每次提问都是新对话</td>
+</tr>
+<tr>
+<td>隐私</td>
+<td>把其他玩家的召唤师名也发给了模型</td>
+</tr>
+</tbody></table>
+<h2 id="分工"><a href="#分工" class="headerlink" title="分工"></a>分工</h2><p>重新设计的原则就一句话：<strong>确定的事规则算好，模型只负责解释和补充。</strong></p>
+<table>
+<thead>
+<tr>
+<th>谁来做</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本地规则</td>
+<td>敌我划分、装备价格、合成计价、买什么、换不换英雄、强化符文排序</td>
+</tr>
+<tr>
+<td>大模型</td>
+<td>为什么这么买、团战怎么站、先打谁、开放问答</td>
+</tr>
+</tbody></table>
+<p>规则算出的结论作为【本地规则结论】放进上下文，模型默认照它说，有不同意见要讲理由。系统提示词的规则部分：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">- 大乱斗不能回城：只有开局在泉水、或阵亡后才能买装备，不要建议&quot;回城&quot;。</span><br><span class="line">- 数值只用【对局数据】里给出的：价格、属性、胜率、梯度、装备总价都以它为准；</span><br><span class="line">  数据里没有的数字不要报，也不要凭记忆补。</span><br><span class="line">- 【本地规则结论】（选人建议、购物计划、针对性出装）是按当前版本数据和装备合成树算出来的，</span><br><span class="line">  默认照它说；你有不同意见时要讲清理由。</span><br><span class="line">- 不要建议【本模式禁用装备】里的装备。</span><br></pre></td></tr></table></figure>
+
+<p>为了让”数值只用给出的”落得了地，上下文里附上本局涉及装备的<strong>当前版本价格</strong>（推荐出装、购物计划、针对性装备里出现的，最多 16 件）。不给数据却要求它别用记忆，是做不到的。</p>
+<h2 id="上下文：只给和本局有关的"><a href="#上下文：只给和本局有关的" class="headerlink" title="上下文：只给和本局有关的"></a>上下文：只给和本局有关的</h2><p>知识库按本局切片：</p>
+<ul>
+<li>梯度表只取本局 10 个英雄里上榜的</li>
+<li>只给我这个英雄的专属数据、我这个定位的出装公式</li>
+<li>整局分析才加上强化符文梯度、装备误区、雪球技巧</li>
+</ul>
+<p>深度分析的输入从约 8900 字降到约 3100 字。上下文里只放英雄名，不放召唤师名——模型用不着，也不该把别的玩家的 ID 发给第三方。</p>
+<h2 id="三个任务，三套提示词"><a href="#三个任务，三套提示词" class="headerlink" title="三个任务，三套提示词"></a>三个任务，三套提示词</h2><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>输出要求</th>
+<th>max_tokens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>问 AI</td>
+<td>直接回答，3~6 行，结论先行；带最近 4 轮问答，可追问</td>
+<td>4000</td>
+</tr>
+<tr>
+<td>深度分析</td>
+<td>固定四段：局势 &#x2F; 出装 &#x2F; 打法 &#x2F; 强化符文（选人阶段换一套）</td>
+<td>6000</td>
+</tr>
+<tr>
+<td>强化符文</td>
+<td>只要三行：选哪个、为什么、拿了之后怎么调整</td>
+<td>2000</td>
+</tr>
+</tbody></table>
+<p>只要三行的回答，为什么给 2000 token？因为 kimi-k3 是推理模型，会先输出思考过程（<code>reasoning_content</code>），<strong>思考也计入 max_tokens</strong>。给少了，模型想完就没额度写答案，返回空内容加 <code>finish_reason = length</code>。现在流式解析时把思考和正文分开：思考阶段界面显示”思考中”；如果因为长度截断没出正文，明确告诉用户，而不是显示一片空白。</p>
+<p><img src="/img/aram-coach/05-ask-ai.png" alt="问 AI"></p>
+<h2 id="流式与重试"><a href="#流式与重试" class="headerlink" title="流式与重试"></a>流式与重试</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">for</span> line <span class="keyword">in</span> resp.aiter_lines():</span><br><span class="line">    ...</span><br><span class="line">    delta = choice.get(<span class="string">&quot;delta&quot;</span>) <span class="keyword">or</span> &#123;&#125;</span><br><span class="line">    <span class="keyword">if</span> delta.get(<span class="string">&quot;reasoning_content&quot;</span>):</span><br><span class="line">        <span class="keyword">yield</span> <span class="string">&quot;reasoning&quot;</span>, delta[<span class="string">&quot;reasoning_content&quot;</span>]</span><br><span class="line">    <span class="keyword">if</span> delta.get(<span class="string">&quot;content&quot;</span>):</span><br><span class="line">        got_content = <span class="literal">True</span></span><br><span class="line">        <span class="keyword">yield</span> <span class="string">&quot;content&quot;</span>, delta[<span class="string">&quot;content&quot;</span>]</span><br></pre></td></tr></table></figure>
+
+<p>后端用 SSE 推给前端：<code>start</code> → <code>thinking</code> → <code>delta</code>… → <code>done</code>。重试只发生在<strong>还没开始输出之前</strong>（429 &#x2F; 5xx）；开始输出后再出错就直接报错，中途重试会让用户看到重复的半截文字。浏览器中途关掉时，连接随之关闭，上游也就停止生成，不白花 token。</p>
+<h1 id="往客户端写东西要小心"><a href="#往客户端写东西要小心" class="headerlink" title="往客户端写东西要小心"></a>往客户端写东西要小心</h1><p>工具能把推荐符文直接写进客户端。玩家的符文页数量有限，每一页都可能是自己配的，所以定了几条规矩：</p>
+<ul>
+<li>建的是<strong>临时符文页</strong>（<code>isTemporary: true</code>），不占页位</li>
+<li>页名以 <code> (AC)</code> 结尾，下次找到它原地改写，不会越堆越多</li>
+<li><strong>从不删除任何符文页</strong></li>
+<li>写请求<strong>不重试</strong>：建页这种请求，重试一次就会多出一页</li>
+</ul>
+<p>读接口出错，大不了显示旧数据；写接口出错，动的是用户的东西。</p>
+<h1 id="数据质量"><a href="#数据质量" class="headerlink" title="数据质量"></a>数据质量</h1><p>规则引擎的上限是数据。项目里有一份 170 个英雄的手写数据（出装、符文、提示语），其中一部分是按定位模板批量生成的，用起来发现不少问题：</p>
+<ul>
+<li>14 个英雄的定位都是”战士”，包括金克丝、阿狸、拉克丝、劫——出装套的是战士模板，符文是空的</li>
+<li>ID 804 是云娜拉，手写的尼菈数据挂在了它头上（尼菈是 895）</li>
+<li>过期符文名：已移除的”眼球收集器”还有 11 处在用，”致命一击”已改名”恩赐解脱”</li>
+<li>出装名和装备表对不上（卢登的回声 vs 卢登的配枪等 60 处），导致”已购买”永远判断不出来</li>
+</ul>
+<p>最后的方案是接三个外部数据源，各管一块，互相独立：</p>
+<table>
+<thead>
+<tr>
+<th>数据源</th>
+<th>提供</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OP.GG 大乱斗</td>
+<td>梯度、胜率、选取率、出装、符文页、召唤师技能、加点</td>
+</tr>
+<tr>
+<td>Meraki（源自 LoL Wiki）</td>
+<td>大乱斗平衡修正：造成&#x2F;承受伤害、治疗、护盾、技能急速等</td>
+</tr>
+<tr>
+<td>CommunityDragon</td>
+<td>中文名、装备价格与合成树、海克斯大乱斗强化符文池</td>
+</tr>
+</tbody></table>
+<p>每个源单独判断是否过期，失败了沿用上次结果；优先级是手写的版本知识库 &gt; OP.GG 统计 &gt; 本地英雄数据。手写数据退到它最有价值的位置：提示语和兜底。</p>
+<h1 id="没有对局怎么调试"><a href="#没有对局怎么调试" class="headerlink" title="没有对局怎么调试"></a>没有对局怎么调试</h1><p>LCD 只在对局中可用，总不能每改一行代码开一局游戏。所以写了个 <code>mock_run.py</code>：只把 LCU 和 LCD 换成模拟数据，规则引擎、数据同步、LLM 调用都是真的，用接口切换场景：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -X POST http://127.0.0.1:8799/mock/phase/ChampSelect   <span class="comment"># 选人</span></span><br><span class="line">curl -X POST http://127.0.0.1:8799/mock/phase/InProgress    <span class="comment"># 对局中</span></span><br></pre></td></tr></table></figure>
+
+<p>再用 Playwright 按场景截图，文中的截图都是这么来的。界面上不少问题，比如属性面板每 2 秒推送一次就被重绘收起、和备选席换人被误报成”骰子重随”，都是在模拟实测里发现的。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p><strong>建议工具的价值在于少说。</strong> 一直在刷的提示没人看；只在能做决定的时刻给一个明确结论，才会被用起来。</p>
+<p><strong>确定的事交给规则，大模型负责解释。</strong> 价格、合成、敌我这种有标准答案的事，模型算不过一个递归函数，还会搬出过期的记忆；但让它站在规则结论上解释”为什么”、回答开放问题，体验很好。要求模型”别凭记忆”之前，先把它需要的数据给全。</p>
+<p><strong>对接没有文档的接口，字段要实测。</strong> 三次敌我颠倒、一直 0 比 0 的经济对比，都是读了不存在的字段，而代码没有任何报错。</p>
+<p><strong>技术栈</strong>：Python &#x2F; FastAPI &#x2F; httpx &#x2F; WebSocket &#x2F; SSE &#x2F; OpenAI 兼容接口（Kimi）&#x2F; Playwright</p>
+<p><strong>数据源</strong>：LCU + LCD（本地）&#x2F; OP.GG &#x2F; Meraki &#x2F; CommunityDragon</p>
+<hr>
+<p><em>本项目只读取客户端开放的本地接口，不读内存、不注入，局内不做任何操作，建议仅供参考。代码在 <a target="_blank" rel="noopener" href="https://github.com/colaforced/aram_coach">colaforced&#x2F;aram_coach</a>。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://colaforced.github.io">colaforced</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://colaforced.github.io/2026/11/23/aram-coach/">http://colaforced.github.io/2026/11/23/aram-coach/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/06/30/aerospike-fast-set/" title="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch"><img class="cover" src="https://www.bing.com/th?id=OHR.BoraBoraLagoon_ZH-CN9234363590_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">colaforced</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">19</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/colaforced"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/colaforced" target="_blank" title="Github"><i class="fab fa-github"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">既见君子，云胡不喜！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%83%8C%E6%99%AF"><span class="toc-number">1.</span> <span class="toc-text">背景</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E4%BB%8E%E5%93%AA%E6%9D%A5"><span class="toc-number">2.</span> <span class="toc-text">数据从哪来</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%A4%E4%B8%AA%E6%9C%AC%E5%9C%B0%E6%8E%A5%E5%8F%A3"><span class="toc-number">2.1.</span> <span class="toc-text">两个本地接口</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93%E7%BB%93%E6%9E%84"><span class="toc-number">2.2.</span> <span class="toc-text">整体结构</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%9D%91%EF%BC%9A%E6%88%91%E6%98%AF%E8%B0%81%EF%BC%9F%E8%B0%81%E6%98%AF%E9%98%9F%E5%8F%8B%EF%BC%9F"><span class="toc-number">3.</span> <span class="toc-text">第一个坑：我是谁？谁是队友？</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8F%AA%E5%9C%A8%E5%86%B3%E7%AD%96%E6%97%B6%E5%88%BB%E8%AF%B4%E8%AF%9D"><span class="toc-number">4.</span> <span class="toc-text">只在决策时刻说话</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%89%E4%BA%BA%EF%BC%9A%E6%8D%A2-%E9%AA%B0-%E7%95%99"><span class="toc-number">4.1.</span> <span class="toc-text">选人：换 &#x2F; 骰 &#x2F; 留</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%B5%E4%BA%A1%E8%B4%AD%E7%89%A9%E5%8D%A1%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B0%8F%E8%83%8C%E5%8C%85%E9%97%AE%E9%A2%98"><span class="toc-number">4.2.</span> <span class="toc-text">阵亡购物卡：一个小背包问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%BA%E5%8C%96%E7%AC%A6%E6%96%87%E4%B8%89%E9%80%89%E4%B8%80"><span class="toc-number">4.3.</span> <span class="toc-text">强化符文三选一</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#AI-%E6%95%99%E7%BB%83%EF%BC%9A%E8%A7%84%E5%88%99%E7%AE%97%E8%B4%A6%EF%BC%8C%E6%A8%A1%E5%9E%8B%E8%AE%B2%E7%90%86"><span class="toc-number">5.</span> <span class="toc-text">AI 教练：规则算账，模型讲理</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E7%89%88%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">5.1.</span> <span class="toc-text">第一版的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%86%E5%B7%A5"><span class="toc-number">5.2.</span> <span class="toc-text">分工</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%EF%BC%9A%E5%8F%AA%E7%BB%99%E5%92%8C%E6%9C%AC%E5%B1%80%E6%9C%89%E5%85%B3%E7%9A%84"><span class="toc-number">5.3.</span> <span class="toc-text">上下文：只给和本局有关的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E4%B8%AA%E4%BB%BB%E5%8A%A1%EF%BC%8C%E4%B8%89%E5%A5%97%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-number">5.4.</span> <span class="toc-text">三个任务，三套提示词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%81%E5%BC%8F%E4%B8%8E%E9%87%8D%E8%AF%95"><span class="toc-number">5.5.</span> <span class="toc-text">流式与重试</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%BE%80%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%86%99%E4%B8%9C%E8%A5%BF%E8%A6%81%E5%B0%8F%E5%BF%83"><span class="toc-number">6.</span> <span class="toc-text">往客户端写东西要小心</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E8%B4%A8%E9%87%8F"><span class="toc-number">7.</span> <span class="toc-text">数据质量</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B2%A1%E6%9C%89%E5%AF%B9%E5%B1%80%E6%80%8E%E4%B9%88%E8%B0%83%E8%AF%95"><span class="toc-number">8.</span> <span class="toc-text">没有对局怎么调试</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">9.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/11/23/aram-coach/" title="给英雄联盟大乱斗写了个 AI 教练"><img src="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="给英雄联盟大乱斗写了个 AI 教练"/></a><div class="content"><a class="title" href="/2026/11/23/aram-coach/" title="给英雄联盟大乱斗写了个 AI 教练">给英雄联盟大乱斗写了个 AI 教练</a><time datetime="2026-11-22T16:00:00.000Z" title="Created 2026-11-23 00:00:00">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/06/30/aerospike-fast-set/" title="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch"><img src="https://www.bing.com/th?id=OHR.BoraBoraLagoon_ZH-CN9234363590_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch"/></a><div class="content"><a class="title" href="/2026/06/30/aerospike-fast-set/" title="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch">我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch</a><time datetime="2026-06-29T16:00:00.000Z" title="Created 2026-06-30 00:00:00">2026-06-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/10/guava-ratelimiter/" title="Guava RateLimiter 源码：令牌桶不是你想的那样"><img src="https://www.bing.com/th?id=OHR.TremolaRoad_ZH-CN8810749250_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Guava RateLimiter 源码：令牌桶不是你想的那样"/></a><div class="content"><a class="title" href="/2026/01/10/guava-ratelimiter/" title="Guava RateLimiter 源码：令牌桶不是你想的那样">Guava RateLimiter 源码：令牌桶不是你想的那样</a><time datetime="2026-01-09T16:00:00.000Z" title="Created 2026-01-10 00:00:00">2026-01-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/07/20/cassandra%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E6%95%B0%E6%8D%AE%E6%BA%90/" title="cassandra动切换数据源"><img src="https://www.bing.com/th?id=OHR.QuinaultFerns_ZH-CN6696428927_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="cassandra动切换数据源"/></a><div class="content"><a class="title" href="/2024/07/20/cassandra%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E6%95%B0%E6%8D%AE%E6%BA%90/" title="cassandra动切换数据源">cassandra动切换数据源</a><time datetime="2024-07-19T16:00:00.000Z" title="Created 2024-07-20 00:00:00">2024-07-20</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/07/16/Mysql%E4%BA%8B%E5%8A%A1%E5%92%8C%E8%B7%A8%E5%8C%BA%E8%80%97%E6%97%B6%E5%88%86%E6%9E%90/" title="mysql跨区读时延分析"><img src="https://www.bing.com/th?id=OHR.ArchedIceberg_ZH-CN2698040371_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="mysql跨区读时延分析"/></a><div class="content"><a class="title" href="/2024/07/16/Mysql%E4%BA%8B%E5%8A%A1%E5%92%8C%E8%B7%A8%E5%8C%BA%E8%80%97%E6%97%B6%E5%88%86%E6%9E%90/" title="mysql跨区读时延分析">mysql跨区读时延分析</a><time datetime="2024-07-15T16:00:00.000Z" title="Created 2024-07-16 00:00:00">2024-07-16</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By colaforced</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
