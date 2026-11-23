@@ -1,0 +1,91 @@
+archives/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/2026/11/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 1-152
+2021/12/14/服务器框架三（线程和锁）/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,182
+archives/2023/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2024/07/07/终不似少年游/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155-156
+archives/2026/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/2024/06/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/2024/05/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2021/11/23/内存池设计（固定块分配）/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,164
+2026/06/30/aerospike-fast-set/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,316
+2021/12/21/服务器框架四（协程）/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,202
+2021/11/15/虚函数和虚指针内存分布/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,165
+2024/05/12/一荤一素/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,162
+archives/2026/01/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2024/03/15/Google经典论文导读/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,294
+archives/2024/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-175,184,200,203,206-207,226,233,248,263-264
+archives/2023/01/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2026/11/23/aram-coach/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 1-413
+archives/2021/11/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/2021/12/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/page/2/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+page/2/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151,155,158,161,168,174,177,185,206-207
+2024/06/01/流量接入istio/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,212
+archives/2021/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+archives/2024/03/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2021/11/01/设计模式cpp/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,276
+2021/12/01/服务器框架一（日志模块）/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,176
+2023/01/18/延时队列设计方案/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,172
+2024/07/16/Mysql事务和跨区耗时分析/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,174
+2021/11/08/QT杂记/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,224
+2021/12/07/服务器框架二（配置模块）/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,185
+archives/2024/07/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+2021/12/28/手写智能指针/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,160
+2024/07/20/cassandra动态切换数据源/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,173
+2026/01/10/guava-ratelimiter/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 155,199
+archives/2026/06/index.html
+  s_57d8477e205ed4::t_42185cd33dbbbe 54,151-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.52-trip",
+  "base_commit_sha": "d0a8ae9ac18b40b31e867e47ce8e8fa44727d353",
+  "prompts": {},
+  "sessions": {
+    "s_57d8477e205ed4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3be155ef-9b42-45a6-b4d5-e3568126f44b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "pengyong <pengyong@trip.com>"
+    }
+  }
+}
