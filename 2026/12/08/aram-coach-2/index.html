@@ -1,0 +1,500 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>大乱斗 AI 教练（二）：从副屏网页到耳边 | 喝口可乐就来</title><meta name="author" content="colaforced"><meta name="copyright" content="colaforced"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="上一篇的主角是网页仪表盘和”问 AI”，两周后它们都被删了。现在对局里不用看、不用点：该做的事念给你听，想说什么按住侧键说，打完自动复盘。  两周之后上一篇写的是 ARAM Coach 的第一版：一个放在副屏上的网页，在选人、阵亡、强化三选一这三个时刻给结论，旁边一个”问 AI”按钮。那时 20 个 commit，Python 约 3500 行。 之后两周又提交了 54 次，打了近 40 局实测">
+<meta property="og:type" content="article">
+<meta property="og:title" content="大乱斗 AI 教练（二）：从副屏网页到耳边">
+<meta property="og:url" content="http://colaforced.github.io/2026/12/08/aram-coach-2/index.html">
+<meta property="og:site_name" content="喝口可乐就来">
+<meta property="og:description" content="上一篇的主角是网页仪表盘和”问 AI”，两周后它们都被删了。现在对局里不用看、不用点：该做的事念给你听，想说什么按住侧键说，打完自动复盘。  两周之后上一篇写的是 ARAM Coach 的第一版：一个放在副屏上的网页，在选人、阵亡、强化三选一这三个时刻给结论，旁边一个”问 AI”按钮。那时 20 个 commit，Python 约 3500 行。 之后两周又提交了 54 次，打了近 40 局实测">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp">
+<meta property="article:published_time" content="2026-12-07T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T08:13:54.371Z">
+<meta property="article:author" content="colaforced">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://colaforced.github.io/2026/12/08/aram-coach-2/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '大乱斗 AI 教练（二）：从副屏网页到耳边',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-08 16:13:54'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><hr class="custom-hr"/></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp')"><nav id="nav"><span id="blog-info"><a href="/" title="喝口可乐就来"><span class="site-name">喝口可乐就来</span></a></span><div id="menus"><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">大乱斗 AI 教练（二）：从副屏网页到耳边</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-12-07T16:00:00.000Z" title="Created 2026-12-08 00:00:00">2026-12-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-12-08T08:13:54.371Z" title="Updated 2026-12-08 16:13:54">2026-12-08</time></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="大乱斗 AI 教练（二）：从副屏网页到耳边"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>上一篇的主角是网页仪表盘和”问 AI”，两周后它们都被删了。现在对局里不用看、不用点：该做的事念给你听，想说什么按住侧键说，打完自动复盘。</p>
+</blockquote>
+<h1 id="两周之后"><a href="#两周之后" class="headerlink" title="两周之后"></a>两周之后</h1><p><a href="/2026/11/23/aram-coach/">上一篇</a>写的是 ARAM Coach 的第一版：一个放在副屏上的网页，在选人、阵亡、强化三选一这三个时刻给结论，旁边一个”问 AI”按钮。那时 20 个 commit，Python 约 3500 行。</p>
+<p>之后两周又提交了 54 次，打了近 40 局实测，每局全程录像。现在它是一个 Windows 桌面程序：Python 后端约 1 万行，Electron + Vue 前端约 6400 行，打成一个安装包。上一篇花了最大篇幅的两样东西——网页仪表盘和”问 AI &#x2F; 深度分析”——已经整个删掉了。</p>
+<p>这篇讲为什么推倒、换成了什么，以及这轮迭代里最有用的一件事：<strong>把每一局都录下来，当成测试用例</strong>。</p>
+<h1 id="为什么推倒网页"><a href="#为什么推倒网页" class="headerlink" title="为什么推倒网页"></a>为什么推倒网页</h1><p>开着网页打了几局，问题很直接：</p>
+<ul>
+<li><strong>真打起来没空看副屏。</strong> 阵亡那十几秒要看商店、看小地图，没人会转头去看另一块屏幕</li>
+<li><strong>能点的东西没人点。</strong> 网页版实测的那几局，”问 AI”一共只点了 3 次</li>
+<li><strong>要发给朋友用</strong>，不能让人先装 Python、再开浏览器</li>
+</ul>
+<p>所以按”这一刻玩家能分出多少注意力”重新设计：</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>能分出的注意力</th>
+<th>给什么</th>
+<th>形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选人</td>
+<td>选卡十几秒，之后一分钟左右</td>
+<td>两张英雄卡选哪张、换不换、符文出装</td>
+<td>贴在客户端旁边的小窗</td>
+</tr>
+<tr>
+<td>对局</td>
+<td>几乎没有</td>
+<td>买什么、三选一选哪个、压上 &#x2F; 后撤</td>
+<td><strong>语音</strong> + 游戏画面上一行字</td>
+</tr>
+<tr>
+<td>想说话时</td>
+<td>按一下键</td>
+<td>回答你，后面的提示跟着改</td>
+<td>按住侧键说</td>
+</tr>
+<tr>
+<td>赛后</td>
+<td>充足</td>
+<td>三条教训、经济曲线、推荐 vs 实际</td>
+<td>自动弹出的复盘窗</td>
+</tr>
+</tbody></table>
+<p>三条硬目标：<strong>局内零操作</strong>、<strong>一个安装包</strong>、<strong>只在有空的时候给界面</strong>。</p>
+<h1 id="新的形态"><a href="#新的形态" class="headerlink" title="新的形态"></a>新的形态</h1><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">LoL 客户端 ── LCU ───────────────────────┐</span><br><span class="line">游戏进程   ── LCD :2999 ──────────────────┤</span><br><span class="line">游戏画面   ── 截屏（只截三选一标题那一条）──┤</span><br><span class="line">                                        ▼</span><br><span class="line">Python 后端（FastAPI，只听本机）</span><br><span class="line">  每 2 秒读一次（选人时 1 秒）</span><br><span class="line">  → 规则：选人、购物卡、三选一排序、人数差、出门检查</span><br><span class="line">  → 教练：开局打法、阵亡局势、喝彩、回答 ── 大模型</span><br><span class="line">  → 语音合成 / 识别 ── 豆包语音（不行时用系统语音）</span><br><span class="line">  → 对局记录 + 录像 game_logs/</span><br><span class="line">                                        ▲ HTTP</span><br><span class="line">Electron 桌面程序（TypeScript + Vue 3）</span><br><span class="line">  托盘 · 守护后端 · 选人窗 · 游戏画面提示层 · 复盘 / 设置 · 按键录音</span><br></pre></td></tr></table></figure>
+
+<p>分两期：第一期只换界面，后端逻辑一行不动——规则、经济估算、提示词这些已经在真实对局里验证过的东西都留在 Python 里；第二期再把后端搬进 TypeScript，只留一个运行时。到时候新旧两版怎么对齐，靠的是后面要讲的对局录像。</p>
+<h2 id="盖在游戏上的透明层"><a href="#盖在游戏上的透明层" class="headerlink" title="盖在游戏上的透明层"></a>盖在游戏上的透明层</h2><p>对局里玩家只看游戏画面，所以提示画在一个盖住游戏的透明窗口上：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> win = <span class="keyword">new</span> <span class="title class_">BrowserWindow</span>(&#123;</span><br><span class="line">  <span class="attr">transparent</span>: <span class="literal">true</span>, <span class="attr">frame</span>: <span class="literal">false</span>, <span class="attr">skipTaskbar</span>: <span class="literal">true</span>,</span><br><span class="line">  <span class="attr">focusable</span>: <span class="literal">false</span>,   <span class="comment">// 不抢游戏焦点</span></span><br><span class="line">  <span class="attr">alwaysOnTop</span>: <span class="literal">true</span>,</span><br><span class="line">  <span class="comment">// ...</span></span><br><span class="line">&#125;)</span><br><span class="line">win.<span class="title function_">setAlwaysOnTop</span>(<span class="literal">true</span>, <span class="string">&#x27;screen-saver&#x27;</span>)  <span class="comment">// 置顶级别比游戏还高</span></span><br><span class="line">win.<span class="title function_">setIgnoreMouseEvents</span>(<span class="literal">true</span>)            <span class="comment">// 鼠标点穿到游戏</span></span><br></pre></td></tr></table></figure>
+
+<p>显示用 <code>showInactive()</code>；没内容、或者游戏不在前台，整个窗口隐藏；每秒重新置顶一次（游戏切分辨率后会盖上来）。游戏要开无边框模式，独占全屏会盖住一切窗口。</p>
+<p>有个有意思的约束：<strong>提示层不能出现在截屏里</strong>。三选一靠截屏识别卡片标题，要是截到了自己画的推荐框，就是自己干扰自己。Windows 正好有个 API 干这个：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="title class_">SetWindowDisplayAffinity</span>(hwnd, <span class="variable constant_">WDA_EXCLUDEFROMCAPTURE</span>)  <span class="comment">// 0x11，Win10 2004+</span></span><br></pre></td></tr></table></figure>
+
+<p>顺带的效果也是想要的：玩家自己录屏也录不到它。但调试时又想知道玩家当时看到了什么，于是存调试截图的那一下临时放开：</p>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> visibleInCapture&lt;T&gt;(<span class="attr">fn</span>: <span class="function">() =&gt;</span> T | <span class="title class_">Promise</span>&lt;T&gt;): <span class="title class_">Promise</span>&lt;T&gt; &#123;</span><br><span class="line">  win.<span class="title function_">setContentProtection</span>(<span class="literal">false</span>)</span><br><span class="line">  <span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="keyword">await</span> <span class="keyword">new</span> <span class="title class_">Promise</span>(<span class="function">(<span class="params">r</span>) =&gt;</span> <span class="built_in">setTimeout</span>(r, <span class="variable constant_">CAPTURE_SETTLE_MS</span>))</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">await</span> <span class="title function_">fn</span>()</span><br><span class="line">  &#125; <span class="keyword">finally</span> &#123;</span><br><span class="line">    win.<span class="title function_">setContentProtection</span>(<span class="literal">true</span>)</span><br><span class="line">    <span class="title function_">excludeFromCapture</span>(win.<span class="title function_">getNativeWindowHandle</span>())</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>下面都是实战里截下来的（裁掉了其他玩家的 ID）：</p>
+<p><img src="/img/aram-coach-2/04-overlay.jpg" alt="游戏画面上的提示"></p>
+<p>从上到下：读图时 AI 定的打法（第一行是条警告，”跟教练说话”一节会讲）、阵亡购物卡、复活出门前的提醒、喝彩、跟教练说话的回答。</p>
+<p>位置也调过：一开始放在画面高度 8.5% 处，带上 AI 那句话的阵亡卡底边到了 23%，正好压住商店页签（20%）和三选一卡片的上沿（18%）。挪到 1.2%、AI 那句缩小一号单独一行后，底边在 14.5% 左右。</p>
+<h2 id="选人窗"><a href="#选人窗" class="headerlink" title="选人窗"></a>选人窗</h2><p>11 月起国服大乱斗取消了骰子，改成<strong>英雄卡</strong>：开头十几秒每人两张卡二选一，没选的那张进备选席。上一篇”换 &#x2F; 骰 &#x2F; 留”里的骰子基本用不上了，选人变成两步。</p>
+<p>先选卡：两张卡各算综合分，推荐分高的并直接念出来（”选星籁歌姬”）。两张卡的数据在 LCU 的 <code>subset-champion-list</code> 接口里（参考了 League Akari），点”选这张”就是 PATCH 自己的 pick 动作 <code>{championId, completed: true}</code>。</p>
+<p><img src="/img/aram-coach-2/01-pick-card.jpg" alt="选卡"></p>
+<p>选完再给换不换：当前英雄和备选席上的每个比，附上”你用它 1 胜 0 负”这种个人战绩。点一下导入符文页，同时往客户端商店写一套”ARAM Coach · 英雄名”的配装方案，阵亡时在商店里直接点着买。</p>
+<p><img src="/img/aram-coach-2/02-swap.jpg" alt="选完：换不换"></p>
+<p>窗口位置也踩了个坑：本来贴在客户端右边，实测三局里两局被 WeGame 的”对局助手”整个盖住——它也贴在右边。改成先贴左边，拖过就记住位置。</p>
+<h1 id="截屏认三选一"><a href="#截屏认三选一" class="headerlink" title="截屏认三选一"></a>截屏认三选一</h1><p>上一篇里三选一要手动输入。阵亡时打几个字还勉强，活着的时候根本腾不出手。现在改成截屏识别，模型和算法移植自开源项目 <a target="_blank" rel="noopener" href="https://github.com/wxl11071123/rankpeek">RankPeek</a>：</p>
+<ol>
+<li>只截三张卡标题所在的一条，切成三个卡位</li>
+<li><strong>闸门</strong>：真卡的标题区是”深色卡底 + 少量白字 + 固定高度的一行字”，三个卡位都像卡才往下算</li>
+<li>切字，每个字过一个极小的全连接网络（24×24 → 192 → 599 个字）</li>
+<li><strong>约束解码</strong>：不让模型自由拼字，而是在官方强化名字表里挑总分最高的名字；字数对不上时用带 gap 的动态规划对齐</li>
+<li>分数不够、也不明显领先第二名就不认——<strong>宁可留空，也不填错</strong></li>
+</ol>
+<p><img src="/img/aram-coach-2/03-augment.jpg" alt="三选一推荐框"></p>
+<p>认出来就念”选狙神飞星”，在那张卡四周画框。识别本身不难，难的是各种边角：</p>
+<ul>
+<li><strong>模型权重被 git 改坏了</strong>：<code>b1.f32</code> 被当成了文本文件，Windows 上 <code>core.autocrlf=true</code> 检出时把权重里的换行字节改成了 CRLF，形状对不上。在 <code>.gitattributes</code> 里标成 binary</li>
+<li><strong>双屏截错屏</strong>：原来固定截主显示器，游戏在外接屏时一直截到别的窗口。改成先找游戏窗口（<code>RiotWindowClass</code>）再按比例截</li>
+<li><strong>商店也有三张卡</strong>：商店的”选择一件装备以合成”也是三张卡并排，”幻影之舞”被认成强化”死之舞”念了出来。翻录像统计亮度：64 次真卡的标题区背景最亮 25.5，商店卡在 43 以上，闸门的亮度上限从 70 收紧到 38</li>
+<li><strong>重随动画</strong>：重随时卡片有一段翻转，中间帧只截到半张卡；没卡片的那一帧又会被当成”已经选完”。现在连着几帧没卡片才算选完，重随后推荐没变就不再念，没认全的等认全了再说。拿一晚上的录像重放，三选一的语音从 47 句降到 31 句</li>
+<li>鼠标悬停时卡片会放大变形，那一帧跳过；还有 4 张卡的排法要单独处理</li>
+</ul>
+<p>排序也补了数据：强化效果描述从游戏本体数据生成（242 个覆盖 238 个），国服胜率和选取率每天从腾讯 101 的海斗强化榜同步。上一篇里大部分选项只能显示”没有数据”，现在每个都有。</p>
+<h1 id="局内只靠语音"><a href="#局内只靠语音" class="headerlink" title="局内只靠语音"></a>局内只靠语音</h1><p>最早的语音提示全部是本地规则，不调大模型：念出来的话必须秒出，必须靠得住。</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>什么时候</th>
+<th>例子</th>
+<th>默认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开局买什么</td>
+<td>出门的钱到账后</td>
+<td>买短剑和狂战士胫甲，对面回复强，要出炼金朋克链锯剑</td>
+<td>念</td>
+</tr>
+<tr>
+<td>三选一</td>
+<td>截屏认出选项</td>
+<td>选逃跑计划</td>
+<td>念</td>
+</tr>
+<tr>
+<td>压上</td>
+<td>我活着，对面 ≥2 人读秒、最早的还要 15 秒以上</td>
+<td>对面三个在读秒，还有18秒，压上推塔</td>
+<td>念</td>
+</tr>
+<tr>
+<td>后撤</td>
+<td>我们少 ≥2 人、10 秒内没人复活</td>
+<td>我们少三个，12秒后有人复活，先退到塔后</td>
+<td>念</td>
+</tr>
+<tr>
+<td>出门提醒</td>
+<td>刚复活还在泉水，身上揣着 1000 以上</td>
+<td>还揣着1600，先买卢登的回声再出门</td>
+<td>念</td>
+</tr>
+<tr>
+<td>喝彩</td>
+<td>三杀以上、终结、经济追平</td>
+<td>卡特终结了！开局就说防她，这下舒坦了！</td>
+<td>念</td>
+</tr>
+<tr>
+<td>阵亡买什么</td>
+<td>阵亡</td>
+<td>买焚天，三相之力还差3300</td>
+<td>只显示</td>
+</tr>
+<tr>
+<td>开局打法（AI）</td>
+<td>双方阵容出来</td>
+<td>这局打反手，别第一个上……</td>
+<td>只显示</td>
+</tr>
+<tr>
+<td>阵亡局势（AI）</td>
+<td>读秒 15 秒以上</td>
+<td>塞拉斯这把专盯你。复活后跟牛头站一起……</td>
+<td>关</td>
+</tr>
+</tbody></table>
+<p>注意最后一列。每类提示都能单独设成念 &#x2F; 只显示 &#x2F; 关，默认值是翻对局记录定的：</p>
+<ul>
+<li><strong>开局打法</strong>：22 次里 19 次是”站后排””别第一个上”</li>
+<li><strong>阵亡局势</strong>：128 次里 91 次是”跟 X 走，等他交了技能再上”</li>
+<li><strong>购物卡</strong>：老玩家多半知道买什么，一局念七八次嫌吵</li>
+</ul>
+<p>所以默认只念<strong>自己不容易看到的</strong>（三选一、对面几个人在读秒）和<strong>容易忘的</strong>（出门还揣着钱）。AI 写的两类，一个只显示，一个干脆关掉——关掉的连问都不问，省 token。</p>
+<p>规则本身也被录像反复校准。比如”连送熔断”：前五分钟死了两次，复活时提醒等队友一起上。上线后几乎每局都念——海克斯大乱斗大家都死得勤，前五分钟死两次是常态。改成和场上其他 9 人比：比平均多死 1 次以上、且是平均的 1.5 倍、人头还没换回来才念。23 局录像重放，开局这条从 32 次降到 7 次。</p>
+<p>语音合成接了豆包语音 2.0，按提示类别换语气（喝彩兴奋、阵亡温和、开局像聊天），合成过的句子缓存起来，同一句第二次不花钱也不用等。合成失败用系统语音兜底——Windows 上是一个常驻的 PowerShell 进程，文字 base64 传进去逐句念，不用装别的东西。</p>
+<h1 id="AI：从”有问必答”到”坐在旁边的朋友”"><a href="#AI：从”有问必答”到”坐在旁边的朋友”" class="headerlink" title="AI：从”有问必答”到”坐在旁边的朋友”"></a>AI：从”有问必答”到”坐在旁边的朋友”</h1><p>上一篇写了不少 AI 的东西：三套提示词、SSE 真流式、追问、<code>reasoning_content</code> 和正文分开显示。这些随网页一起删了——局内没人有空打字提问。</p>
+<p>分工原则没变：<strong>确定的事规则算好，模型只负责说话</strong>。变的是”说话”的方式。现在整局只有一个教练（<code>app/coach.py</code>），人设写在提示词里：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">你是坐在他旁边陪他打大乱斗的教练，也是他的老朋友：大乱斗打得很好，说话像朋友聊天，不像播报员。</span><br><span class="line">- 一局里你是同一个人：记得开局定的打法、这局发生过什么、自己说过什么，能前后呼应</span><br><span class="line">- 看他的状态说话：连着死、总被同一个人杀、落后很多时，先一句宽心话，再只给一件最简单的事；</span><br><span class="line">  他打得好就具体地夸（夸他做了什么）。不批评、不说教</span><br><span class="line">- 尊重他的选择：英雄、出装、强化是他自己选的，不评价、不劝改</span><br><span class="line">- 只说这局、这一刻才成立的话，不说放到哪局都成立的套话</span><br></pre></td></tr></table></figure>
+
+<p>每次开口都带着：读图时定的打法、这局到现在发生了什么（谁杀了你、多杀、终结、团灭、推塔、做出了哪件大件、经济起落）、玩家现在的状态、这局说过的所有话。它在一局里开口的地方：</p>
+<ul>
+<li><strong>读图定打法</strong>：加载界面双方阵容一出来问一次——最该防谁、怎么赢、你这把负责什么、走哪个流派。存进 <code>plan.json</code>，后面的购物卡、三选一、复盘都对照它</li>
+<li><strong>提前写好喝彩</strong>：打法定完，紧接着让模型按这局写好三杀、四杀、五杀、翻盘、终结对面每个英雄的话，豆包提前合成好。真到三杀那一刻直接念，零延迟</li>
+<li><strong>阵亡局势</strong>：读秒够长时说一两句（默认关）</li>
+<li><strong>赛后三条教训</strong></li>
+</ul>
+<p>拿 12 月 4 日晚上那局堕落天使举例。0:00 定的打法是”站后面丢技能磨血，黑盾留着挡扎克跳和厄加特突脸”，同时写好的喝彩里有一句留给对面基兰：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">&quot;shutdown:基兰&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span><span class="string">&quot;老复活的基兰，这回没爬起来&quot;</span><span class="punctuation">]</span></span><br></pre></td></tr></table></figure>
+
+<p>16:01 真把基兰终结了，这句原样念了出来（上面拼图里的第四条）。</p>
+<h2 id="念出口之前过一道检查"><a href="#念出口之前过一道检查" class="headerlink" title="念出口之前过一道检查"></a>念出口之前过一道检查</h2><p>语音和文字不一样：文字错了可能扫一眼就过去，念出来的错话伤害大得多。早期出过模型照着两分钟前的旧回答编人头和金币（说 21:18、1790 金，实际 85:90、253 金）。所以 AI 的每句话念之前都要过代码检查：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">check_spoken</span>(<span class="params">answer, facts, known_names=(<span class="params"></span>), present_names=(<span class="params"></span>), max_chars=<span class="number">55</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;念之前把关 → (能念的文字, 不念的原因)&quot;&quot;&quot;</span></span><br><span class="line">    ...</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(text) &gt; max_chars:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>, <span class="string">f&quot;太长（<span class="subst">&#123;<span class="built_in">len</span>(text)&#125;</span> 字）&quot;</span></span><br><span class="line">    have = <span class="built_in">set</span>(re.findall(<span class="string">r&quot;\d+&quot;</span>, facts))</span><br><span class="line">    bad = [n <span class="keyword">for</span> n <span class="keyword">in</span> re.findall(<span class="string">r&quot;\d+&quot;</span>, text) + cn_numbers(text) <span class="keyword">if</span> n <span class="keyword">not</span> <span class="keyword">in</span> have]</span><br><span class="line">    <span class="keyword">if</span> bad:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>, <span class="string">f&quot;数字在对局数据里没有：<span class="subst">&#123;<span class="string">&#x27;、&#x27;</span>.join(bad)&#125;</span>&quot;</span></span><br><span class="line">    word = <span class="built_in">next</span>((w <span class="keyword">for</span> w <span class="keyword">in</span> NOT_IN_ARAM <span class="keyword">if</span> w <span class="keyword">in</span> text), <span class="literal">None</span>)</span><br><span class="line">    <span class="keyword">if</span> word:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>, <span class="string">f&quot;说了大乱斗没有的东西：<span class="subst">&#123;word&#125;</span>&quot;</span></span><br><span class="line">    stranger = <span class="built_in">next</span>((n <span class="keyword">for</span> n <span class="keyword">in</span> known_names <span class="keyword">if</span> n <span class="keyword">in</span> text <span class="keyword">and</span> n <span class="keyword">not</span> <span class="keyword">in</span> present), <span class="literal">None</span>)  <span class="comment"># 有简化</span></span><br><span class="line">    <span class="keyword">if</span> stranger:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span>, <span class="string">f&quot;提到了这局没有的英雄：<span class="subst">&#123;stranger&#125;</span>&quot;</span></span><br><span class="line">    <span class="keyword">return</span> text, <span class="string">&quot;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>每个数字（包括”十九个助攻”这种汉字写的）都必须在给它的对局数据里出现过</li>
+<li>不能提这局没有的英雄</li>
+<li>不能有大乱斗不存在的东西：<code>回城、插眼、小龙、大龙、野区、打野、河道……</code>。模型很爱套召唤师峡谷的经验，说过”过河道要注意”</li>
+<li>开局那句不许揭伤疤：<code>\d+/\d+|连败|连输|没赢|输了|够呛|被虐|白给</code> 命中的半句直接去掉（它说过”上次寒冰 0&#x2F;9 那局够呛”）</li>
+</ul>
+<p>这些规则很粗，也误伤过：有一局 AI 想说”小龙也被你收了，他叠不起来”——“小龙”是对面斯莫德（炽炎雏龙）的外号，被黑名单拦下了。但这正是想要的取舍：<strong>不确定就不念</strong>。少说一句没有损失，说错一句玩家就不信它了。</p>
+<h2 id="赶在复活之前"><a href="#赶在复活之前" class="headerlink" title="赶在复活之前"></a>赶在复活之前</h2><p>阵亡那句话要在复活前念完，读秒可能只有十几秒，而推理模型思考起来很慢。实测一句话的问题，<code>deepseek-flash</code> 约 2.4 秒，<code>deepseek-v4-pro</code> 约 11 秒。默认用快的，请求里带上 <code>reasoning_effort: low</code> 让它少想；读秒快结束还没回来、或者人已经复活了，就不念。</p>
+<p>另一个办法是替模型把要推理的东西先算好。它以前最爱说”站后排、跟坦克”，因为它不知道复活那一刻场上是什么情况。现在代码先算好【你复活那一刻】谁还在读秒、谁跟你一起到，直接写进上下文，要求它点名英雄或时机。</p>
+<h1 id="跟教练说话"><a href="#跟教练说话" class="headerlink" title="跟教练说话"></a>跟教练说话</h1><p>光听教练说不够，它也得知道你在想什么。选人和对局里按住鼠标侧键说一句，松开就发。</p>
+<p>按键是每 30ms 读一次 <code>GetAsyncKeyState</code>，不装键盘钩子。一个隐藏的录音页在选人和对局里一直开着麦克风，<strong>按下之前的 0.3 秒也录上</strong>——按键和开口几乎同时，不然第一个字会被吃掉。按不到 0.35 秒算误触。松开后编成 16kHz 单声道 WAV 交给豆包语音识别，三秒的话一秒左右出文字。</p>
+<p>还是那局堕落天使，真实的对话记录：</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>我说</th>
+<th>教练回</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0:00</td>
+<td>有反应吗？</td>
+<td>有反应，我在呢。开局就跟着潘森他们往中间压，你站最后面丢Q就行，别抢前面。</td>
+</tr>
+<tr>
+<td>3:55</td>
+<td>你怎么沉默了？</td>
+<td>没沉默，在看你的钱呢。你身上2318，等这波阵亡回泉水先把黯炎火炬买了，现在继续站后面丢技能。</td>
+</tr>
+<tr>
+<td>10:28</td>
+<td>这游戏打好无聊啊，不想打了。</td>
+<td>那这局就当收官局，反正对面刚被团灭，你站后面丢Q就行，把这波推完就歇。</td>
+</tr>
+<tr>
+<td>18:05</td>
+<td>你觉得买冰杖好，还是买大帽好？</td>
+<td>行，那就大帽，堆法强把这波团直接点穿。你装备栏满了，卖件小的给大帽腾位置，复活照样站最后丢Q。</td>
+</tr>
+</tbody></table>
+<p>赛后三条教训里有一条：</p>
+<blockquote>
+<p>你说过 10:28 不想打了，但你还是把伤害打到 83814（占 21%），最后赢到 +8996，下次烦躁时就把目标缩成”先跟潘森推一波”，别提前收手。</p>
+</blockquote>
+<p>它记得你说过的话。也有跑题的，另一局阵亡时我问”现在做程序员有什么门槛吗？感觉 AI 来了，直接许愿式编程就可以了”，它答完还不忘把人拉回来：</p>
+<blockquote>
+<p>许愿能出个小demo，但改需求、查bug还得懂基础，门槛没那么没了。你先复活，跟莫甘娜一起走。</p>
+</blockquote>
+<h2 id="说了要算数"><a href="#说了要算数" class="headerlink" title="说了要算数"></a>说了要算数</h2><p>回答只是一半。玩家说”这把想出肉””别给我推中娅””别老念压上了，烦”，后面的提示得跟着改。所以让模型在回答之外再写几行结构化的意图：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">说：念给他听的回答</span><br><span class="line">出装：坦克 / 法师 / 物理 / 无     → 购物卡按这一路推</span><br><span class="line">先出：装备名 / 无                 → 排到购物卡最前</span><br><span class="line">不出：装备名 / 无                 → 这局不再推荐</span><br><span class="line">别念：压上后撤、喝彩、局势…… / 无 → 这局这几类只显示不念</span><br><span class="line">记住：以后每局都适用的一句 / 无   → 记进跨局记忆</span><br></pre></td></tr></table></figure>
+
+<p>问题是模型会脑补：玩家问”复活后干嘛”，它在”出装”那行写了”物理”，购物卡就被改了。所以代码再过一遍：<strong>意图必须在玩家原话里找得到依据</strong>。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">STYLE_HINTS = (<span class="string">&quot;肉&quot;</span>, <span class="string">&quot;坦克&quot;</span>, <span class="string">&quot;法强&quot;</span>, <span class="string">&quot;法师&quot;</span>, <span class="string">&quot;法穿&quot;</span>, <span class="string">&quot;AP&quot;</span>, <span class="string">&quot;物理&quot;</span>, <span class="string">&quot;AD&quot;</span>, <span class="string">&quot;暴击&quot;</span>, <span class="string">&quot;攻速&quot;</span>, <span class="string">&quot;穿甲&quot;</span>, <span class="string">&quot;出装&quot;</span>, <span class="string">&quot;路子&quot;</span>, <span class="string">&quot;走&quot;</span>)</span><br><span class="line">MUTE_HINTS = (<span class="string">&quot;别念&quot;</span>, <span class="string">&quot;不要念&quot;</span>, <span class="string">&quot;不用念&quot;</span>, <span class="string">&quot;别说&quot;</span>, <span class="string">&quot;不用说&quot;</span>, <span class="string">&quot;别提醒&quot;</span>, <span class="string">&quot;不用提醒&quot;</span>, <span class="string">&quot;闭嘴&quot;</span>, <span class="string">&quot;烦&quot;</span>, <span class="string">&quot;吵&quot;</span>, <span class="string">&quot;关掉&quot;</span>, <span class="string">&quot;安静&quot;</span>, <span class="string">&quot;别老&quot;</span>)</span><br><span class="line">REMEMBER_HINTS = (<span class="string">&quot;以后&quot;</span>, <span class="string">&quot;每次&quot;</span>, <span class="string">&quot;一直&quot;</span>, <span class="string">&quot;每局&quot;</span>, <span class="string">&quot;下次&quot;</span>, <span class="string">&quot;都走&quot;</span>, <span class="string">&quot;都出&quot;</span>, <span class="string">&quot;都这样&quot;</span>, <span class="string">&quot;记住&quot;</span>)</span><br><span class="line"></span><br><span class="line">style = parse_style(reply.get(<span class="string">&quot;style&quot;</span>))</span><br><span class="line"><span class="keyword">if</span> check <span class="keyword">and</span> <span class="keyword">not</span> _said(heard, STYLE_HINTS):</span><br><span class="line">    style = <span class="literal">None</span>    <span class="comment"># 原话里没提出装，不改出装路子</span></span><br><span class="line">first = [i <span class="keyword">for</span> i <span class="keyword">in</span> parse_items(reply.get(<span class="string">&quot;first&quot;</span>), resolve) <span class="keyword">if</span> <span class="keyword">not</span> check <span class="keyword">or</span> _named(heard, item_name(i))]</span><br></pre></td></tr></table></figure>
+
+<p>改出装路子要说到肉 &#x2F; 法强 &#x2F; 物理，点名装备要提到那件装备（全名或连着的两个字，”无尽””中娅”），别念要说到”别念 &#x2F; 烦”，记住要说到”以后 &#x2F; 每次”。模型负责理解，代码负责确认它没有理解过头。</p>
+<h2 id="管理员权限"><a href="#管理员权限" class="headerlink" title="管理员权限"></a>管理员权限</h2><p>这个功能在 Mac 上用模拟数据测得好好的，一上 Windows 实机：设置里几个键都试了，游戏里怎么按都没反应。</p>
+<p>原因是 WeGame 本身要管理员权限，它拉起的客户端和游戏也都是管理员身份。前台是管理员窗口时，普通权限的程序用 <code>GetAsyncKeyState</code> 什么键都读不到——这是 Windows 的 UIPI（用户界面特权隔离）。提示层和截屏识别不受影响，所以之前一直没发现。</p>
+<p>修法是检测加引导：进游戏时用 koffi 调 Win32 API 查游戏和自己各是不是管理员身份；游戏在前台 20 秒一次鼠标键都没读到（打游戏时右键是按个不停的）也算读不到。读不到就在游戏画面上提示一次，托盘里加一项”以管理员身份重启”。上面拼图第一行”读不到你在游戏里按的键”就是它。</p>
+<h1 id="教练记得你"><a href="#教练记得你" class="headerlink" title="教练记得你"></a>教练记得你</h1><p>跨局记忆分三部分，来源不同，可信度也不同：</p>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>内容</th>
+<th>怎么存</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>算出来的</td>
+<td>最近战绩和连胜连败、今天第几局、每个英雄走什么流派、常杀你的英雄</td>
+<td>每次从对局记录重算、不存，不会记错</td>
+</tr>
+<tr>
+<td>AI 记下的</td>
+<td>习惯、常怎么死、反复出现的问题</td>
+<td>每局打完整理一次，最多 8 条</td>
+</tr>
+<tr>
+<td>你告诉教练的</td>
+<td>设置里输入，或说话时说”以后都……”</td>
+<td>AI 照办，整理时不许改</td>
+</tr>
+</tbody></table>
+<p>出装和流派只记成偏好，不评价对错——AP 寒冰也是一种玩法，教练不该每局劝你出暴击。</p>
+<p>记忆也包括你对提示的评价。复盘里原本每句提示后面都有”有用 &#x2F; 没用”按钮，18 局一次都没点过。改成每类提示整局打一次分；某类评过至少 4 次、四分之三以上是”没用”，就自动改成只显示不念。</p>
+<h1 id="海斗流派库"><a href="#海斗流派库" class="headerlink" title="海斗流派库"></a>海斗流派库</h1><p>海克斯大乱斗和普通大乱斗目标不一样，很多人图的是”玩得爽”，套路按流派走：丢子流、无限 R 流、坦克流、暴击流、燃烧流、赌狗流……<code>data/archetypes.json</code> 收了 20 个流派，每个写着思路、爽点、适合的英雄、关键强化、核心装和出处，还有社区里叫得上名的具体套路，比如 AP 寒冰的珠光护手 + 有始有终。</p>
+<p>读图定打法时，把这个英雄能走的几个流派交给 AI 挑一个，参考你说过的、你习惯的，以及设置里选的”玩得爽 &#x2F; 赢下来”。三选一时，这局流派的关键强化加分。拿以前对局里真实的三选一重放，推荐和实际选的一致从 8&#x2F;15 提到 10&#x2F;15，其中 AP 寒冰从 0&#x2F;4 到 2&#x2F;4。</p>
+<p>海斗两周一个版本，流派库得定期更新。这个流程写成了一个 Claude Code 项目 skill（<code>update-archetypes</code>）：确认版本 → 更新强化池 → 核对改名和删除 → 派子任务去小黑盒、B 站、贴吧搜攻略 → 合并（只用池里的名字、每条写出处、外站胜率不写进去）→ 用对局录像重放验证 → 交给我审。流派强弱不写死，按每天同步的国服胜率算。</p>
+<h1 id="每一局都是测试用例"><a href="#每一局都是测试用例" class="headerlink" title="每一局都是测试用例"></a>每一局都是测试用例</h1><p>这一轮最有价值的改动不是哪个功能，而是<strong>每一局都完整记录下来</strong>。每局一个目录：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tape.jsonl.gz</code></td>
+<td>对局录像：每轮读到的 LCU &#x2F; LCD 原始数据、认出的三选一，能原样重放一局</td>
+</tr>
+<tr>
+<td><code>cues.jsonl</code></td>
+<td>念过和显示过的提示；跟教练说的话和回答</td>
+</tr>
+<tr>
+<td><code>ai.jsonl</code></td>
+<td>每次问 AI 的完整消息、回答、当时的对局快照</td>
+</tr>
+<tr>
+<td><code>voice.jsonl</code> &#x2F; <code>voice/</code></td>
+<td>每句语音念没念、怎么念的、花了多久；豆包念出来的音频</td>
+</tr>
+<tr>
+<td><code>shots/</code></td>
+<td>每次弹出提示时的游戏截图（本文的截图都来自这里）</td>
+</tr>
+<tr>
+<td><code>match.json</code> &#x2F; <code>timeline.json</code></td>
+<td>赛后从客户端拉的战绩、逐分钟真实经济</td>
+</tr>
+<tr>
+<td><code>review.md</code></td>
+<td>给开发看的复盘：估算 vs 真实、每次 AI 回答时它看到了什么</td>
+</tr>
+</tbody></table>
+<h2 id="录像和重放"><a href="#录像和重放" class="headerlink" title="录像和重放"></a>录像和重放</h2><p>录像只存变化的部分：LCU 响应和上一帧一样就不存，事件流只存新增的。每次写入单独一个 gzip 段，程序中途被杀也不会坏掉前面的：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&#123;&quot;t&quot;: 距第一帧的秒数, &quot;phase&quot;: &quot;InProgress&quot;,</span><br><span class="line"> &quot;lcu&quot;: &#123;路径: 响应&#125;,     // 只存和上一帧不一样的</span><br><span class="line"> &quot;lcd&quot;: allgamedata,      // events 只放新增的</span><br><span class="line"> &quot;ev0&quot;: 12,               // 新增事件在完整列表里从第几条开始</span><br><span class="line"> &quot;event&quot;: &#123;...&#125;&#125;          // 不是轮询读到的输入，比如截屏认出的三选一</span><br></pre></td></tr></table></figure>
+
+<p><code>python -m app.replay game_logs/&lt;目录&gt;</code> 把录像一帧帧喂给购物卡和提示引擎，走的是和实战<strong>同一份代码</strong>。改规则前跑一遍、改完再跑一遍，diff 一下就知道哪几局、哪几句变了。盖伦和船长两局重放出来的卡片，和实战一句不差。</p>
+<p>于是迭代节奏变成：晚上打几局 → 第二天翻记录 → 按复盘改一批 → 重放验证。commit 历史里能看到这个节奏：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">55800c3 feat: 对局录像；按首批实机对局修局内提示和复盘</span><br><span class="line">76b4af2 fix: 按新版实测 5 局复盘改一批：满格时购物卡沉默 / 假推荐、出门检查漏报……</span><br><span class="line">8b8b901 fix: 按语音对话版实测 15 局复盘改一批：重随后念错三选一、4 张卡认不出、购物卡推错装……</span><br></pre></td></tr></table></figure>
+
+<h2 id="只有真实数据能暴露的-bug"><a href="#只有真实数据能暴露的-bug" class="headerlink" title="只有真实数据能暴露的 bug"></a>只有真实数据能暴露的 bug</h2><p>下面这些，用模拟数据想不到，翻记录才发现：</p>
+<ul>
+<li><strong>开局就喊”钱不够”</strong>：刚进游戏时 LCD 报的金币是 0，5 局里 4 局开局念成了”钱不够”。改成等出门的钱到账再说</li>
+<li><strong>少了一个队友</strong>：盖伦那局客户端的 <code>teamOne</code> 里只有 4 个人（<code>playerChampionSelections</code> 里 10 个人都在），4 对 5，整局没定打法。改成从选人数据补齐</li>
+<li><strong>满格了还让买零件</strong>：六格全是成装，购物卡还写”买红水晶 &#x2F; 买长剑”。原因是要两把长剑时第二把记成了 0 元，满格撤零件时撤掉的正好是这条假的</li>
+<li><strong>“又是揣钱不花”</strong>：赛后总结连着三局说玩家揣钱不花。算法是开局两分钟后每分钟身上的钱求平均——可大乱斗只有阵亡才能买，活得越久这个数越大，打得好反而挨批。改成记每次复活离开泉水时还剩多少钱</li>
+<li><strong>学了坏榜样</strong>：推荐出装会参考”你以前用这个英雄怎么出”，结果 AP 寒冰输掉、伤害只占全队 11% 那局的出装，下一局被原样推荐。改成只参考打得好的局（赢了 &#x2F; 伤害占全队 20% 以上 &#x2F; 承伤全队第一）</li>
+<li><strong>赛后总结写一半</strong>：13 局坏了 3 局。推理模型的思考也算在 <code>max_tokens</code> 里，从 3000 调到 8000</li>
+</ul>
+<h2 id="估算看不见的经济"><a href="#估算看不见的经济" class="headerlink" title="估算看不见的经济"></a>估算看不见的经济</h2><p>还有一类问题只能靠赛后数据校准：LCD 只给自己的金币，别人只看得到装备。上一篇用装备总价比经济，但大乱斗只能阵亡时买东西——优势方死得少，钱攒在身上看不见，装备总价会低估它，<strong>落后时反而显示领先</strong>。</p>
+<p>现在按每人累计挣到的钱估算：人头、助攻、补刀、推塔按常数算，所有人共有的初始金币和被动收入，用自己的真实金币倒推校准。常数是拿 9 局赛后逐分钟的真实金币回归出来的：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">KILL_GOLD = <span class="number">215</span>      <span class="comment"># 每个人头（不算终结 / 连杀赏金）</span></span><br><span class="line">ASSIST_POOL = <span class="number">90</span>     <span class="comment"># 每次击杀，助攻者合计分到的钱</span></span><br><span class="line">CS_GOLD = <span class="number">22</span>         <span class="comment"># 每个补刀</span></span><br><span class="line">TOWER_GOLD = <span class="number">90</span>      <span class="comment"># 每推掉一座塔 / 水晶，全队每人</span></span><br><span class="line">CATCHUP_RATE = <span class="number">0.04</span>  <span class="comment"># 落后方每分钟追回经济差的比例</span></span><br></pre></td></tr></table></figure>
+
+<p>最后一个是回归时发现的：落后方每分钟比”人头 + 助攻 + 补刀 + 推塔”多拿到大约经济差的 6~7%，看起来是击杀领先方时按经济差加成的赏金。按”经济差匀速拉开、落后方每分钟追回 r”推算，t 分钟时的真实差距只有不算追赶时的 <code>(1 - e^(-rt)) / (rt)</code>：10 分钟约 82%，20 分钟约 69%。拟合出来 r 是 6%，取了保守的 4%，误差几乎一样，大差距时少估得少。</p>
+<p>团队经济差的误差（rmse）从 1494 降到 1049，大约 ±1000G。剩下的误差来自看不到的钱：派克、德莱文这类自带额外赏金的英雄，一局能多出 1000~1500。样本还少，攒了更多复盘可以再调。</p>
+<h1 id="打包"><a href="#打包" class="headerlink" title="打包"></a>打包</h1><p>要发给别人，就得是一个双击就能装的安装包：</p>
+<ul>
+<li>PyInstaller 把 Python 后端打成目录（onedir、不用 UPX：启动不用解压，杀毒误报少）</li>
+<li>electron-builder 打 NSIS 安装包，装在当前用户下，不要管理员权限</li>
+<li>GitHub Actions：推 <code>v*</code> tag 就在 Windows 机器上打包，后端先跑一遍 <code>--check</code> 自检，再发到 Releases 草稿</li>
+</ul>
+<p>有个坑：打包配置里开 UTF-8 模式写成了 <code>X utf8_mode=1</code>（正确的是 <code>X utf8</code>），<strong>写错的选项被悄悄忽略</strong>。构建机的标准输出是 cp1252，自检一打印中文就崩。后来自检里专门加了一项”打包版有没有开 UTF-8 模式”。</p>
+<p>还有安全：后端只听 127.0.0.1，但浏览器里任何网页都能往 localhost 发请求。所以改设置、花 AI 额度的接口要求带一个自定义请求头、Host 必须是本机：跨站请求带自定义头要先过 CORS 预检，后端不放行；DNS 重绑定过不了 Host 检查。别的网页就改不了你的 AI 服务地址。</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p><strong>按注意力设计形态。</strong> 上一篇的结论是”建议工具的价值在于少说”，这次更进一步：局内连看都不用看。选人有一分钟，给窗口；对局里几乎没有注意力，只给语音和一行字；赛后时间充足，才给完整复盘。念什么也不是拍脑袋定的——22 次里 19 次是套话的那类，默认就不念。</p>
+<p><strong>模型的位置又往后挪了一步。</strong> 上一篇是”规则算账，模型讲理”。现在局内的”理”也很少讲了，模型主要做三件事：开局定调、提前写好喝彩、把玩家的话翻译成规则能用的参数。它说出口的每句话要过代码检查，它做出的每个决定要能在玩家原话里找到依据。</p>
+<p><strong>先能复现，再谈优化。</strong> 没有录像时，很多问题只能停留在”这局念得有点怪”；有了录像和重放，每次改动影响了哪几局、哪几句，一目了然。后端搬到 TypeScript 的第二期，回归测试也靠它。</p>
+<p><strong>真实环境的坑在模拟里想不到。</strong> 骰子被取消、对局助手挡住窗口、WeGame 的管理员权限、商店卡片长得像三选一、git 改坏模型权重——没有一个是在 Mac 上用模拟数据能发现的。</p>
+<p><strong>技术栈</strong>：Python &#x2F; FastAPI &#x2F; Electron &#x2F; TypeScript &#x2F; Vue 3 &#x2F; koffi（调 Win32）&#x2F; numpy（强化识别）&#x2F; PyInstaller &#x2F; electron-builder &#x2F; 豆包语音合成与识别 &#x2F; OpenAI 兼容接口（DeepSeek、Kimi 等）</p>
+<p><strong>数据源</strong>：LCU + LCD（本地）&#x2F; 截屏 &#x2F; OP.GG &#x2F; Meraki &#x2F; CommunityDragon &#x2F; 腾讯 101 海斗强化榜</p>
+<hr>
+<p><em>本项目只读取客户端开放的本地接口和游戏画面，不读内存、不注入，局内不做任何操作，建议仅供参考。强化识别的模型和算法来自 <a target="_blank" rel="noopener" href="https://github.com/wxl11071123/rankpeek">RankPeek</a>（AGPL-3.0）。代码在 <a target="_blank" rel="noopener" href="https://github.com/colaforced/aram_coach">colaforced&#x2F;aram_coach</a>。</em></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://colaforced.github.io">colaforced</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://colaforced.github.io/2026/12/08/aram-coach-2/">http://colaforced.github.io/2026/12/08/aram-coach-2/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post-meta__tag-list"></div><div class="post_share"><div class="social-share" data-image="https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/11/23/aram-coach/" title="给英雄联盟大乱斗写了个 AI 教练"><img class="cover" src="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">Next</div><div class="next_info">给英雄联盟大乱斗写了个 AI 教练</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">colaforced</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">20</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">0</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/colaforced"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons is-center"><a class="social-icon" href="https://github.com/colaforced" target="_blank" title="Github"><i class="fab fa-github"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">既见君子，云胡不喜！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%A4%E5%91%A8%E4%B9%8B%E5%90%8E"><span class="toc-number">1.</span> <span class="toc-text">两周之后</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8E%A8%E5%80%92%E7%BD%91%E9%A1%B5"><span class="toc-number">2.</span> <span class="toc-text">为什么推倒网页</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%96%B0%E7%9A%84%E5%BD%A2%E6%80%81"><span class="toc-number">3.</span> <span class="toc-text">新的形态</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%96%E5%9C%A8%E6%B8%B8%E6%88%8F%E4%B8%8A%E7%9A%84%E9%80%8F%E6%98%8E%E5%B1%82"><span class="toc-number">3.1.</span> <span class="toc-text">盖在游戏上的透明层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%89%E4%BA%BA%E7%AA%97"><span class="toc-number">3.2.</span> <span class="toc-text">选人窗</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%88%AA%E5%B1%8F%E8%AE%A4%E4%B8%89%E9%80%89%E4%B8%80"><span class="toc-number">4.</span> <span class="toc-text">截屏认三选一</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B1%80%E5%86%85%E5%8F%AA%E9%9D%A0%E8%AF%AD%E9%9F%B3"><span class="toc-number">5.</span> <span class="toc-text">局内只靠语音</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#AI%EF%BC%9A%E4%BB%8E%E2%80%9D%E6%9C%89%E9%97%AE%E5%BF%85%E7%AD%94%E2%80%9D%E5%88%B0%E2%80%9D%E5%9D%90%E5%9C%A8%E6%97%81%E8%BE%B9%E7%9A%84%E6%9C%8B%E5%8F%8B%E2%80%9D"><span class="toc-number">6.</span> <span class="toc-text">AI：从”有问必答”到”坐在旁边的朋友”</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%B5%E5%87%BA%E5%8F%A3%E4%B9%8B%E5%89%8D%E8%BF%87%E4%B8%80%E9%81%93%E6%A3%80%E6%9F%A5"><span class="toc-number">6.1.</span> <span class="toc-text">念出口之前过一道检查</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B5%B6%E5%9C%A8%E5%A4%8D%E6%B4%BB%E4%B9%8B%E5%89%8D"><span class="toc-number">6.2.</span> <span class="toc-text">赶在复活之前</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%B7%9F%E6%95%99%E7%BB%83%E8%AF%B4%E8%AF%9D"><span class="toc-number">7.</span> <span class="toc-text">跟教练说话</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AF%B4%E4%BA%86%E8%A6%81%E7%AE%97%E6%95%B0"><span class="toc-number">7.1.</span> <span class="toc-text">说了要算数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%A1%E7%90%86%E5%91%98%E6%9D%83%E9%99%90"><span class="toc-number">7.2.</span> <span class="toc-text">管理员权限</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%95%99%E7%BB%83%E8%AE%B0%E5%BE%97%E4%BD%A0"><span class="toc-number">8.</span> <span class="toc-text">教练记得你</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%B5%B7%E6%96%97%E6%B5%81%E6%B4%BE%E5%BA%93"><span class="toc-number">9.</span> <span class="toc-text">海斗流派库</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%AF%8F%E4%B8%80%E5%B1%80%E9%83%BD%E6%98%AF%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B"><span class="toc-number">10.</span> <span class="toc-text">每一局都是测试用例</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BD%95%E5%83%8F%E5%92%8C%E9%87%8D%E6%94%BE"><span class="toc-number">10.1.</span> <span class="toc-text">录像和重放</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%AA%E6%9C%89%E7%9C%9F%E5%AE%9E%E6%95%B0%E6%8D%AE%E8%83%BD%E6%9A%B4%E9%9C%B2%E7%9A%84-bug"><span class="toc-number">10.2.</span> <span class="toc-text">只有真实数据能暴露的 bug</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BC%B0%E7%AE%97%E7%9C%8B%E4%B8%8D%E8%A7%81%E7%9A%84%E7%BB%8F%E6%B5%8E"><span class="toc-number">10.3.</span> <span class="toc-text">估算看不见的经济</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%89%93%E5%8C%85"><span class="toc-number">11.</span> <span class="toc-text">打包</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-number">12.</span> <span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/08/aram-coach-2/" title="大乱斗 AI 教练（二）：从副屏网页到耳边"><img src="https://www.bing.com/th?id=OHR.DaxueY26_ZH-CN4028726564_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="大乱斗 AI 教练（二）：从副屏网页到耳边"/></a><div class="content"><a class="title" href="/2026/12/08/aram-coach-2/" title="大乱斗 AI 教练（二）：从副屏网页到耳边">大乱斗 AI 教练（二）：从副屏网页到耳边</a><time datetime="2026-12-07T16:00:00.000Z" title="Created 2026-12-08 00:00:00">2026-12-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/23/aram-coach/" title="给英雄联盟大乱斗写了个 AI 教练"><img src="https://www.bing.com/th?id=OHR.AbrahamCanada_ZH-CN0344365912_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="给英雄联盟大乱斗写了个 AI 教练"/></a><div class="content"><a class="title" href="/2026/11/23/aram-coach/" title="给英雄联盟大乱斗写了个 AI 教练">给英雄联盟大乱斗写了个 AI 教练</a><time datetime="2026-11-22T16:00:00.000Z" title="Created 2026-11-23 00:00:00">2026-11-23</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/06/30/aerospike-fast-set/" title="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch"><img src="https://www.bing.com/th?id=OHR.BoraBoraLagoon_ZH-CN9234363590_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch"/></a><div class="content"><a class="title" href="/2026/06/30/aerospike-fast-set/" title="我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch">我给 Aerospike 数据库提了一个 31 倍性能优化的 Patch</a><time datetime="2026-06-29T16:00:00.000Z" title="Created 2026-06-30 00:00:00">2026-06-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/01/10/guava-ratelimiter/" title="Guava RateLimiter 源码：令牌桶不是你想的那样"><img src="https://www.bing.com/th?id=OHR.TremolaRoad_ZH-CN8810749250_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="Guava RateLimiter 源码：令牌桶不是你想的那样"/></a><div class="content"><a class="title" href="/2026/01/10/guava-ratelimiter/" title="Guava RateLimiter 源码：令牌桶不是你想的那样">Guava RateLimiter 源码：令牌桶不是你想的那样</a><time datetime="2026-01-09T16:00:00.000Z" title="Created 2026-01-10 00:00:00">2026-01-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2024/07/20/cassandra%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E6%95%B0%E6%8D%AE%E6%BA%90/" title="cassandra动切换数据源"><img src="https://www.bing.com/th?id=OHR.QuinaultFerns_ZH-CN6696428927_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="cassandra动切换数据源"/></a><div class="content"><a class="title" href="/2024/07/20/cassandra%E5%8A%A8%E6%80%81%E5%88%87%E6%8D%A2%E6%95%B0%E6%8D%AE%E6%BA%90/" title="cassandra动切换数据源">cassandra动切换数据源</a><time datetime="2024-07-19T16:00:00.000Z" title="Created 2024-07-20 00:00:00">2024-07-20</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By colaforced</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
