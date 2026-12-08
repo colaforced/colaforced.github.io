@@ -1,0 +1,81 @@
+2021/11/01/设计模式cpp/index.html
+  s_9764d9bb543fe1::t_a21abfbd832d1e 155,276
+2021/11/08/QT杂记/index.html
+  s_9764d9bb543fe1::t_aa6255c55c3888 155,224
+2021/11/15/虚函数和虚指针内存分布/index.html
+  s_9764d9bb543fe1::t_25403ce7094f61 155,165
+2021/11/23/内存池设计（固定块分配）/index.html
+  s_9764d9bb543fe1::t_3951062a4ca0aa 155,164
+2021/12/01/服务器框架一（日志模块）/index.html
+  s_9764d9bb543fe1::t_68fe191b00c385 155,176
+2021/12/07/服务器框架二（配置模块）/index.html
+  s_9764d9bb543fe1::t_ef9395f0f4b3cb 155,185
+2021/12/14/服务器框架三（线程和锁）/index.html
+  s_9764d9bb543fe1::t_e3f98f46ffeeba 155,182
+2021/12/21/服务器框架四（协程）/index.html
+  s_9764d9bb543fe1::t_0dfaad11eac42a 155,202
+2021/12/28/手写智能指针/index.html
+  s_9764d9bb543fe1::t_1f5254013e6794 155,160
+2023/01/18/延时队列设计方案/index.html
+  s_9764d9bb543fe1::t_3762a9c824b376 155,172
+2024/03/15/Google经典论文导读/index.html
+  s_9764d9bb543fe1::t_b64045356b058c 155,294
+2024/05/12/一荤一素/index.html
+  s_9764d9bb543fe1::t_e7e3a7b6af9eb3 155,162
+2024/06/01/流量接入istio/index.html
+  s_9764d9bb543fe1::t_10ee27e4f63c70 155,212
+2024/07/07/终不似少年游/index.html
+  s_9764d9bb543fe1::t_0f47019ef980fb 155-156
+2024/07/16/Mysql事务和跨区耗时分析/index.html
+  s_9764d9bb543fe1::t_2f80908352a1b1 155,174
+2024/07/20/cassandra动态切换数据源/index.html
+  s_9764d9bb543fe1::t_7be504c5c9f102 155,173
+2026/01/10/guava-ratelimiter/index.html
+  s_9764d9bb543fe1::t_e26ed5b1484aeb 155,199
+2026/06/30/aerospike-fast-set/index.html
+  s_9764d9bb543fe1::t_a326b27f58596b 155,316
+2026/11/23/aram-coach/index.html
+  s_9764d9bb543fe1::t_e13e93463807b5 155,413
+2026/12/08/aram-coach-2/index.html
+  s_9764d9bb543fe1::t_f5b60403b9dbef 1-500
+archives/2021/11/index.html
+  s_9764d9bb543fe1::t_adf7efd2bfe3af 54,151-152
+archives/2021/12/index.html
+  s_9764d9bb543fe1::t_91a2bb3a71c503 54,151-152
+archives/2021/index.html
+  s_9764d9bb543fe1::t_03fcbda2a43b0b 54,151-152
+archives/2023/01/index.html
+  s_9764d9bb543fe1::t_101abf65c5640f 54,151-152
+archives/2023/index.html
+  s_9764d9bb543fe1::t_fae7ffaef804ba 54,151-152
+archives/2024/03/index.html
+  s_9764d9bb543fe1::t_8dd0375e8b09e7 54,151-152
+archives/2024/05/index.html
+  s_9764d9bb543fe1::t_fb213920759ab6 54,151-152
+archives/2024/06/index.html
+  s_9764d9bb543fe1::t_2ecb270c195e8f 54,151-152
+archives/2024/07/index.html
+  s_9764d9bb543fe1::t_ece49f0620d370 54,151-152
+archives/2024/index.html
+  s_9764d9bb543fe1::t_7b23dab703b0d4 54,151-152
+archives/2026/01/index.html
+  s_9764d9bb543fe1::t_db7cfc9c8229e3 54,151-152
+archives/2026/06/index.html
+  s_9764d9bb543fe1::t_55b98870ba1567 54,151-152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.54-trip",
+  "base_commit_sha": "6c33619fd5f17518574fa3cf49a9d2e8b98bc804",
+  "prompts": {},
+  "sessions": {
+    "s_9764d9bb543fe1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c95fe426-4073-46db-96ed-fdfdd782f65f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "pengyong <pengyong@trip.com>"
+    }
+  }
+}
